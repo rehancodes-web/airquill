@@ -16,7 +16,7 @@
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Airquill","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11, macOS 15+, Linux","softwareVersion":"0.1.1","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Desktop camera app that lets you draw whiteboards in the air and write on them during Zoom, Google Meet and Teams calls."}
 </script>
@@ -129,6 +129,51 @@ pre .c{color:#8A96AA}
 footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--slate);font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
+
+/* the story, drawn in ink */
+.story{padding:96px 0 104px}
+.story h2{max-width:14em}
+.strip{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:st}
+.strip li{counter-increment:st}
+.strip svg{display:block;width:100%;height:auto;background:var(--chalk);border:1px solid var(--line);border-radius:18px}
+.strip p{margin-top:16px;color:var(--slate);font-size:16px}
+.strip p b{display:block;color:var(--graphite);font:700 19px var(--display);letter-spacing:-.01em;margin-bottom:4px}
+.strip p b::before{content:counter(st) "  ";color:var(--ink)}
+.ink{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.ink.thin{stroke-width:2}
+.ink.soft{stroke:var(--slate);stroke-width:2}
+.ink.dash{stroke-dasharray:5 7}
+.hl{fill:none;stroke:var(--marker);stroke-width:12;stroke-linecap:round;opacity:.85}
+.hand{font-family:"Caveat",cursive;font-weight:700;fill:var(--ink)}
+.hand.slate{fill:var(--slate);font-weight:500}
+
+/* the mirror */
+.mirror{margin-top:88px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:36px;text-align:center}
+.mirror figure{margin:0}
+.mirror svg{display:block;width:100%;height:auto}
+.mirror figcaption{margin-top:10px;font-size:15px;color:var(--slate)}
+.mirror .line{width:2px;align-self:stretch;background:repeating-linear-gradient(var(--line) 0 8px,transparent 8px 16px)}
+.mirror-note{max-width:34em;margin:36px auto 0;text-align:center;color:var(--slate);font-size:18px;text-wrap:pretty}
+
+/* your turn */
+.turn{display:block;width:min(340px,80%);height:auto;margin:30px 0 -18px 6px}
+
+/* drawing on arrival: strokes trace in, words wipe in, once */
+.js .story .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.6,0,.2,1) var(--d,0s)}
+.js .story .wipe{clip-path:inset(0 100% 0 0);transition:clip-path 1.2s cubic-bezier(.6,0,.2,1) var(--d,0s)}
+.js .story .wipe.rtl{clip-path:inset(0 0 0 100%)}
+.js .story .pop{opacity:0;transition:opacity .4s ease var(--d,0s)}
+.js .story .on .draw{stroke-dashoffset:0}
+.js .story .on .wipe{clip-path:inset(0 0 0 0)}
+.js .story .on .pop{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  .js .story .draw{stroke-dashoffset:0;transition:none}
+  .js .story .wipe,.js .story .wipe.rtl{clip-path:none;transition:none}
+  .js .story .pop{opacity:1;transition:none}
+}
+@media (max-width:900px){.strip{grid-template-columns:repeat(2,1fr);gap:36px 24px}.mirror{gap:18px}}
+@media (max-width:560px){.strip{grid-template-columns:1fr}.mirror{grid-template-columns:1fr;gap:28px}.mirror .line{width:auto;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 16px)}}
+
 @media (max-width:560px){.get{grid-template-columns:1fr}}
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;gap:44px;padding-top:24px}
@@ -143,7 +188,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <header class="top">
     <a class="brand" href="./"><img src="icon.png" alt="" width="34" height="34">Airquill</a>
     <nav aria-label="Main">
-      <a href="#how">How it works</a>
+      <a href="#story">How it works</a>
       <a href="#download">Download</a>
       <a href="#safety">Safety</a>
     </nav>
@@ -170,39 +215,85 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </figure>
   </div>
 
+  <section class="story" id="story" aria-labelledby="story-h">
+    <h2 id="story-h">Your room becomes the whiteboard</h2>
+    <p class="intro">No tablet, no screen share. Here's a board from the moment you make it to the moment you throw it away.</p>
+
+    <ol class="strip">
+      <li class="scene">
+        <svg viewBox="0 0 240 180" role="img" aria-label="Two pinching hands pulling a board open between them">
+          <path class="ink soft dash draw" style="--d:.1s" pathLength="1" d="M64 52h112v76H64z"/>
+          <path class="ink draw" style="--d:.5s" pathLength="1" d="M66 54h108v72H66z"/>
+          <path class="ink thin draw" style="--d:0s" pathLength="1" d="M40 92c-8-10-9-24 0-30 7-4 14 2 15 10M40 92c10 2 20-4 22-12"/>
+          <path class="ink thin draw" style="--d:0s" pathLength="1" d="M200 92c8-10 9-24 0-30-7-4-14 2-15 10M200 92c-10 2-20-4-22-12"/>
+          <path class="ink thin draw" style="--d:.9s" pathLength="1" d="M28 120l-12 10m4-12l-4 12 12-2M212 120l12 10m-4-12l4 12-12-2"/>
+        </svg>
+        <p><b>Pinch and pull</b>Pinch with both hands and pull them apart. A board opens between them.</p>
+      </li>
+      <li class="scene">
+        <svg viewBox="0 0 240 180" role="img" aria-label="A board with a highlighted equation written on it and a pen">
+          <path class="ink soft" d="M40 34h160v112H40z"/>
+          <path class="hl draw" style="--d:1.3s" pathLength="1" d="M62 114h86"/>
+          <text class="hand wipe" style="--d:.2s" x="58" y="84" font-size="34">a² + b² = c²</text>
+          <path class="ink thin draw" style="--d:1.1s" pathLength="1" d="M60 118c20-4 60-5 90-2"/>
+          <path class="ink draw" style="--d:.1s" pathLength="1" d="M176 128l26-40 8 5-26 40-10 4z"/>
+        </svg>
+        <p><b>Write on it</b>Use your finger, or hold up a real pen and the camera follows its tip.</p>
+      </li>
+      <li class="scene">
+        <svg viewBox="0 0 240 180" role="img" aria-label="A board pinned in the corner of a room">
+          <path class="ink soft" d="M120 20v140M120 160L18 176M120 160l104 16"/>
+          <path class="ink draw" style="--d:.2s" pathLength="1" d="M40 46l66 10v62l-66-6z"/>
+          <path class="ink thin draw" style="--d:.7s" pathLength="1" d="M52 72c10-6 20 4 30-2s14 2 18 0M52 90c14 2 26-2 40 2"/>
+          <circle class="ink pop" style="--d:1.2s" cx="73" cy="44" r="5"/>
+          <path class="ink thin draw" style="--d:1.3s" pathLength="1" d="M73 49v10"/>
+          <path class="ink soft dash draw" style="--d:.4s" pathLength="1" d="M200 64c-18-22-48-20-60-4m6-10l-6 10 11 1"/>
+        </svg>
+        <p><b>It stays put</b>Turn the camera away and back. The board is still in the corner where you left it.</p>
+      </li>
+      <li class="scene">
+        <svg viewBox="0 0 240 180" role="img" aria-label="A crumpled board thrown in an arc into a bin">
+          <path class="ink pop" style="--d:0s" d="M34 118l10-12 14 2 6 12-6 12-16 2-9-8z"/>
+          <path class="ink soft dash draw" style="--d:.3s" pathLength="1" d="M60 106c30-70 100-80 128-18"/>
+          <path class="ink draw" style="--d:.9s" pathLength="1" d="M170 104h40l-6 58h-28zM166 104h48"/>
+          <path class="ink thin draw" style="--d:1.2s" pathLength="1" d="M184 116v36M196 116v36"/>
+        </svg>
+        <p><b>Crumple and throw</b>Open your hand over it, make a fist, and throw it at the bin.</p>
+      </li>
+    </ol>
+
+    <div class="mirror scene">
+      <figure>
+        <svg viewBox="0 0 300 120" role="img" aria-label="The word hello written backwards, as you see it in your preview">
+          <g transform="translate(300 0) scale(-1 1)"><text class="hand wipe rtl" style="--d:.1s" x="150" y="78" font-size="64" text-anchor="middle">hello</text></g>
+        </svg>
+        <figcaption>What you see: a mirror, like any selfie camera</figcaption>
+      </figure>
+      <div class="line" aria-hidden="true"></div>
+      <figure>
+        <svg viewBox="0 0 300 120" role="img" aria-label="The word hello, readable, as the call sees it">
+          <text class="hand wipe" style="--d:1.1s" x="150" y="78" font-size="64" text-anchor="middle">hello</text>
+          <path class="hl draw" style="--d:2s" pathLength="1" d="M96 96h110" opacity=".6"/>
+        </svg>
+        <figcaption>What the call sees: the right way round</figcaption>
+      </figure>
+    </div>
+    <p class="mirror-note">You write the way you always do. Airquill flips the writing for everyone else, so nobody on the call has to read it backwards.</p>
+  </section>
+
   <section id="how">
-    <h2>A whiteboard that lives in your room</h2>
+    <h2>Everything else a whiteboard needs</h2>
     <p class="intro">Airquill sits between your webcam and the call. The call app sees one camera, and that camera has your boards in it.</p>
     <div class="features">
       <div class="feature">
-        <svg viewBox="0 0 44 44" fill="none" stroke="#1A5FE0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 30c4-2 6-8 6-14M36 30c-4-2-6-8-6-14"/><rect x="12" y="8" width="20" height="14" rx="2"/></svg>
-        <h3>Pinch to make a board</h3>
-        <p>Pinch with both hands and pull them apart. The board appears between them, and you can make as many as you like.</p>
-      </div>
-      <div class="feature">
         <svg viewBox="0 0 44 44" fill="none" stroke="#1A5FE0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 34l4-1 18-18-3-3-18 18z"/><path d="M26 10l3 3"/></svg>
-        <h3>Write with a finger or a pen</h3>
-        <p>Hold up a real pen and the camera follows its tip. Pen, marker, highlighter, eraser, shapes and colours are all there.</p>
-      </div>
-      <div class="feature">
-        <svg viewBox="0 0 44 44" fill="none" stroke="#1A5FE0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 6v32"/><path d="M16 14l-8 8 8 8M28 14l8 8-8 8"/></svg>
-        <h3>Readable for everyone</h3>
-        <p>Your preview is mirrored like a selfie. The call gets the writing flipped back, so nobody has to read it backwards.</p>
-      </div>
-      <div class="feature">
-        <svg viewBox="0 0 44 44" fill="none" stroke="#1A5FE0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="18" r="6"/><path d="M22 24v14M12 38h20"/></svg>
-        <h3>Pinned to the room</h3>
-        <p>Turn the camera away and back and the board is still in the same corner. Grab it to move it somewhere else.</p>
+        <h3>Pens, shapes and colours</h3>
+        <p>Pen, marker, highlighter and eraser, lines, arrows, boxes, circles and stars, in eight colours. Undo brings back anything, even a board you threw away.</p>
       </div>
       <div class="feature">
         <svg viewBox="0 0 44 44" fill="none" stroke="#1A5FE0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="32" height="20" rx="3"/><path d="M16 36h12M22 30v6"/></svg>
         <h3>Or draw on your laptop</h3>
         <p>Screens view lets you draw with a mouse or pen tablet. Turn on Sync to video and the screens appear in your call where you placed them.</p>
-      </div>
-      <div class="feature">
-        <svg viewBox="0 0 44 44" fill="none" stroke="#1A5FE0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14h20l-2 22H14z"/><path d="M9 14h26M18 14v-4h8v4"/></svg>
-        <h3>Crumple and throw</h3>
-        <p>Open your hand over a board, close it into a fist to crumple it, and throw it at the bin in the corner.</p>
       </div>
     </div>
   </section>
@@ -216,9 +307,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </ol>
   </section>
 
-  <section id="download">
+  <section id="download" class="story" style="padding:88px 0">
     <h2>Download</h2>
     <p class="intro">Version 0.1.1, released 11 December 2026. Each file is built automatically from the same source code and scanned before release.</p>
+    <svg class="turn scene story-in" viewBox="0 0 340 90" aria-hidden="true">
+      <text class="hand wipe" style="--d:.1s" x="6" y="40" font-size="38" transform="rotate(-3 6 40)">your turn, pick yours</text>
+      <path class="ink draw" style="--d:.9s" pathLength="1" d="M262 46c18 8 26 22 20 38m-9-9l9 9 6-12"/>
+    </svg>
     <div class="os">
       <div class="card" data-os="windows">
         <h3>Windows <span class="you">Your system</span></h3>
@@ -307,6 +402,18 @@ sha256sum -c SHA256SUMS.txt --ignore-missing</pre>
   if (card) card.classList.add("here");
   var b = document.querySelector('#get .osbtn[data-os="' + os + '"]');
   if (b) { b.classList.add("primary"); b.parentNode.insertBefore(b, b.parentNode.firstChild); }
+})();
+</script>
+<script>
+// draw each drawing once, when it scrolls into view
+(function () {
+  var scenes = document.querySelectorAll(".scene");
+  if (!("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("js");
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } });
+  }, { threshold: 0.35 });
+  scenes.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>
