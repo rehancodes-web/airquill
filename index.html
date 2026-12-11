@@ -126,9 +126,12 @@ pre{margin:0 0 14px;background:var(--graphite);color:#E6ECF5;padding:14px 16px;b
 pre .c{color:#8A96AA}
 .sums{font-size:13px}
 .sums td{padding:6px 12px 6px 0;vertical-align:top}
-.sums td:first-child{white-space:nowrap;color:var(--graphite)}
+.sums td:first-child{color:var(--graphite)}
 .sums code{background:none;padding:0;color:var(--slate)}
 
+.hero>*,.safe>*,.features>*,.os>*,.steps>*{min-width:0}
+.sums{width:100%;table-layout:fixed}
+.sums td:first-child{width:46%;white-space:normal;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--slate);font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
