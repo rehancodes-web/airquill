@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airquill: write in the air on any video call</title>
+<meta name="description" content="Airquill is a free desktop camera app for Zoom, Google Meet and Teams. Pinch to make a whiteboard in the air, write on it with your finger or a pen, and your call reads it the right way round. Windows, macOS and Linux.">
+<link rel="canonical" href="https://rehancodes-web.github.io/airquill/">
+<meta property="og:title" content="Airquill: write in the air on any video call">
+<meta property="og:description" content="Pinch to make a whiteboard in the air and write on it in Zoom, Meet or Teams. Free for Windows, macOS and Linux.">
+<meta property="og:image" content="https://rehancodes-web.github.io/airquill/icon.png">
+<meta property="og:url" content="https://rehancodes-web.github.io/airquill/">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Airquill","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11, macOS 12+, Linux","softwareVersion":"0.1.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Desktop camera app that lets you draw whiteboards in the air and write on them during Zoom, Google Meet and Teams calls."}
+</script>
+<style>
+:root{
+  --paper:#F3F6FB; --ink:#1A5FE0; --ink-deep:#0F44AD; --graphite:#18202C;
+  --slate:#566174; --line:#D6DEEA; --chalk:#FFFFFF; --marker:#FFD447;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--graphite);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--ink-deep)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700}
+h3{font-size:21px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;font:800 22px var(--display);color:var(--graphite);text-decoration:none;letter-spacing:-.02em}
+.brand img{width:34px;height:34px}
+.top nav{display:flex;gap:26px}
+.top nav a{color:var(--slate);text-decoration:none;font-size:16px}
+.top nav a:hover{color:var(--graphite)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding:48px 0 96px}
+.hero h1{font-size:clamp(46px,6.6vw,86px);font-weight:800;letter-spacing:-.035em}
+.lede{font-size:20px;color:var(--slate);max-width:30em;margin-top:22px}
+.get{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;text-decoration:none;font:700 18px var(--display);padding:16px 26px;border-radius:14px;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px -10px rgba(26,95,224,.7);transition:background .15s,transform .15s}
+.btn:hover{background:var(--ink-deep)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:20px;height:20px}
+.btn small{font:400 14px var(--body);opacity:.8}
+.alt{color:var(--slate);font-size:15px}
+.alt a{color:var(--slate)}
+.meta{margin-top:18px;font-size:14px;color:var(--slate)}
+
+/* call tile */
+.tile{position:relative;aspect-ratio:16/10.5;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#3a4556 0%,#222a36 55%,#161b23 100%);box-shadow:0 40px 80px -40px rgba(24,32,44,.55)}
+.tile svg{position:absolute;inset:0;width:100%;height:100%}
+.tile .name{position:absolute;left:16px;bottom:14px;color:#fff;font-size:14px;background:rgba(0,0,0,.45);padding:5px 11px;border-radius:8px}
+.tile .live{position:absolute;right:16px;top:14px;color:#fff;font-size:13px;background:rgba(0,0,0,.45);padding:5px 11px;border-radius:8px;display:flex;align-items:center;gap:7px}
+.tile .live i{width:8px;height:8px;border-radius:50%;background:#3ddc84}
+.ink{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.hl{fill:none;stroke:var(--marker);stroke-width:16;stroke-linecap:round;opacity:.75}
+@media (prefers-reduced-motion:no-preference){
+  .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw var(--dur,1s) cubic-bezier(.6,.1,.3,1) forwards;animation-delay:var(--d,0s)}
+  .tip{animation:tipmove 3.4s cubic-bezier(.6,.1,.3,1) .3s forwards;opacity:0}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes tipmove{
+  0%{opacity:1;transform:translate(0,0)}
+  30%{transform:translate(120px,0)}
+  60%{transform:translate(160px,-10px)}
+  90%{opacity:1;transform:translate(205px,40px)}
+  100%{opacity:0;transform:translate(205px,40px)}
+}
+
+/* sections */
+section{padding:88px 0;border-top:1px solid var(--line)}
+.intro{max-width:36em;color:var(--slate);font-size:19px;margin-top:16px}
+
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:48px 64px;margin-top:52px}
+.feature p{color:var(--slate);margin-top:10px}
+.feature svg{width:44px;height:44px;margin-bottom:16px}
+
+.steps{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-top:58px}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;font:800 44px var(--display);color:var(--ink);line-height:1}
+.steps p{color:var(--slate);margin-top:10px}
+
+/* downloads */
+.os{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.card{background:var(--chalk);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column}
+.card.here{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.card h3{display:flex;align-items:center;justify-content:space-between}
+.card .you{font:700 13px var(--body);color:var(--ink);visibility:hidden}
+.card.here .you{visibility:visible}
+.card .need{color:var(--slate);font-size:15px;margin-top:6px}
+.file{margin-top:20px;display:block;text-decoration:none;color:var(--graphite);border:1px solid var(--line);border-radius:12px;padding:13px 15px;transition:border-color .15s,background .15s}
+.file:hover{border-color:var(--ink);background:#F7FAFF}
+.file b{display:block;font-weight:700;color:var(--ink-deep)}
+.file span{font-size:14px;color:var(--slate)}
+.file + .file{margin-top:10px}
+details{margin-top:20px;font-size:15px;color:var(--slate)}
+summary{cursor:pointer;color:var(--graphite);font-weight:700}
+details ol{padding-left:20px;margin:10px 0 0}
+details li+li{margin-top:6px}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;background:#E9EEF6;padding:2px 6px;border-radius:6px;word-break:break-all}
+
+/* safety */
+.safe{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:48px}
+.facts{list-style:none;padding:0;margin:0}
+.facts li{padding:16px 0;border-bottom:1px solid var(--line)}
+.facts li:first-child{padding-top:0}
+.facts b{display:block;font-family:var(--display);font-size:18px}
+.facts span{color:var(--slate)}
+.verify h3{margin-bottom:12px}
+.verify p{color:var(--slate);margin-bottom:14px}
+pre{margin:0 0 14px;background:var(--graphite);color:#E6ECF5;padding:14px 16px;border-radius:12px;overflow-x:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+pre .c{color:#8A96AA}
+.sums{font-size:13px}
+.sums td{padding:6px 12px 6px 0;vertical-align:top}
+.sums td:first-child{white-space:nowrap;color:var(--graphite)}
+.sums code{background:none;padding:0;color:var(--slate)}
+
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--slate);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:44px;padding-top:24px}
+  .features,.safe{grid-template-columns:1fr}
+  .steps,.os{grid-template-columns:1fr}
+  .top nav{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="34" height="34">Airquill</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#download">Download</a>
+      <a href="#safety">Safety</a>
+    </nav>
+  </header>
+
+  <main>
+  <div class="hero">
+    <div>
+      <h1>Write in the air. Your call reads it.</h1>
+      <p class="lede">Airquill is a camera app for Zoom, Google Meet and Teams. Pinch with both hands to make a whiteboard next to you, write on it with a finger or a real pen, and everyone on the call sees it the right way round.</p>
+      <div class="get">
+        <a class="btn" id="main-dl" href="#download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          <span id="main-label">Download Airquill</span>
+        </a>
+        <span class="alt">Free. <a href="#download">Windows, macOS and Linux</a></span>
+      </div>
+      <p class="meta">Version 0.1.0. Works offline, no account needed.</p>
+    </div>
+
+    <div class="tile" role="img" aria-label="A video call tile showing a person beside a whiteboard floating in the air, with a wave and a circle being written on it">
+      <svg viewBox="0 0 640 420" aria-hidden="true">
+        <!-- person -->
+        <ellipse cx="420" cy="420" rx="150" ry="120" fill="#4a5466"/>
+        <circle cx="420" cy="215" r="62" fill="#5b6678"/>
+        <!-- board in the air -->
+        <g transform="translate(46 58) rotate(-3)">
+          <rect width="250" height="170" rx="12" fill="#fff" opacity=".96"/>
+          <path class="hl draw" style="--len:180;--d:2.6s;--dur:.6s" d="M42 138 L208 138"/>
+          <path class="ink draw" style="--len:260;--d:.3s;--dur:1.2s" d="M34 92 C 62 40, 92 40, 118 90 S 176 140, 204 86"/>
+          <path class="ink draw" style="--len:150;--d:1.6s;--dur:.9s" d="M188 44 a 22 22 0 1 0 0.1 0"/>
+          <path class="ink draw" style="--len:60;--d:2.4s;--dur:.3s" d="M60 138 l 20 0 M100 138 l 26 0"/>
+        </g>
+        <!-- fingertip -->
+        <g class="tip" transform="translate(0 0)">
+          <circle cx="82" cy="148" r="9" fill="#fff" opacity=".9"/>
+          <circle cx="82" cy="148" r="16" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+        </g>
+      </svg>
+      <span class="live"><i></i>Airquill camera</span>
+      <span class="name">You</span>
+    </div>
+  </div>
+
+  <section id="how">
+    <h2>A whiteboard that lives in your room</h2>
+    <p class="intro">Airquill sits between your webcam and the call. The call app sees one camera, and that camera has your boards in it.</p>
+    <div class="features">
+      <div class="feature">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#1A5FE0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 30c4-2 6-8 6-14M36 30c-4-2-6-8-6-14"/><rect x="12" y="8" width="20" height="14" rx="2"/></svg>
+        <h3>Pinch to make a board</h3>
+        <p>Pinch with both hands and pull them apart. The board appears between them, and you can make as many as you like.</p>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#1A5FE0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 34l4-1 18-18-3-3-18 18z"/><path d="M26 10l3 3"/></svg>
+        <h3>Write with a finger or a pen</h3>
+        <p>Hold up a real pen and the camera follows its tip. Pen, marker, highlighter, eraser, shapes and colours are all there.</p>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#1A5FE0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 6v32"/><path d="M16 14l-8 8 8 8M28 14l8 8-8 8"/></svg>
+        <h3>Readable for everyone</h3>
+        <p>Your preview is mirrored like a selfie. The call gets the writing flipped back, so nobody has to read it backwards.</p>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#1A5FE0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="18" r="6"/><path d="M22 24v14M12 38h20"/></svg>
+        <h3>Pinned to the room</h3>
+        <p>Turn the camera away and back and the board is still in the same corner. Grab it to move it somewhere else.</p>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#1A5FE0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="32" height="20" rx="3"/><path d="M16 36h12M22 30v6"/></svg>
+        <h3>Or draw on your laptop</h3>
+        <p>Screens view lets you draw with a mouse or pen tablet. Turn on Sync to video and the screens appear in your call where you placed them.</p>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#1A5FE0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14h20l-2 22H14z"/><path d="M9 14h26M18 14v-4h8v4"/></svg>
+        <h3>Crumple and throw</h3>
+        <p>Open your hand over a board, close it into a fist to crumple it, and throw it at the bin in the corner.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="setup">
+    <h2>Set up once, use it in every call</h2>
+    <ol class="steps">
+      <li><h3>Install Airquill</h3><p>Download it below and install it. It goes in your user folder, so it doesn't need admin rights.</p></li>
+      <li><h3>Add the virtual camera</h3><p>Call apps need a virtual camera to see Airquill. On Windows and macOS that's the free OBS Studio, installed once. On Linux it's v4l2loopback.</p></li>
+      <li><h3>Pick it in your call</h3><p>Open Airquill, then choose OBS Virtual Camera as your camera in Zoom, Meet or Teams.</p></li>
+    </ol>
+  </section>
+
+  <section id="download">
+    <h2>Download</h2>
+    <p class="intro">Version 0.1.0, released 11 December 2026. Each file is built automatically from the same source code and scanned before release.</p>
+    <div class="os">
+      <div class="card" data-os="windows">
+        <h3>Windows <span class="you">Your system</span></h3>
+        <p class="need">Windows 10 or 11, 64-bit</p>
+        <a class="file" href="https://github.com/rehancodes-web/airquill/releases/download/v0.1.0/Airquill-Setup-0.1.0-windows-x64.exe"><b>Installer</b><span>Airquill-Setup-0.1.0-windows-x64.exe, 115 MB</span></a><a class="file" href="https://github.com/rehancodes-web/airquill/releases/download/v0.1.0/Airquill-0.1.0-windows-x64-portable.zip"><b>Portable zip</b><span>Airquill-0.1.0-windows-x64-portable.zip, 173 MB, unzip and run Airquill.exe</span></a>
+        <details>
+          <summary>If Windows shows a blue warning</summary>
+          <ol>
+            <li>Airquill isn't code-signed yet, so SmartScreen doesn't recognise it.</li>
+            <li>Click <b>More info</b>, then <b>Run anyway</b>.</li>
+            <li>To be sure the file is genuine, check its SHA-256 below first.</li>
+          </ol>
+        </details>
+      </div>
+      <div class="card" data-os="mac">
+        <h3>macOS <span class="you">Your system</span></h3>
+        <p class="need">macOS 12 or later, Apple silicon (M1 and newer)</p>
+        <a class="file" href="https://github.com/rehancodes-web/airquill/releases/download/v0.1.0/Airquill-0.1.0-macos-arm64.dmg"><b>Disk image</b><span>Airquill-0.1.0-macos-arm64.dmg, 146 MB</span></a>
+        <details>
+          <summary>If macOS says it can't be opened</summary>
+          <ol>
+            <li>Open the .dmg and drag Airquill into Applications.</li>
+            <li>Right-click Airquill in Applications, choose <b>Open</b>, then <b>Open</b> again.</li>
+            <li>On macOS 15, go to System Settings, Privacy &amp; Security, and click <b>Open Anyway</b>.</li>
+            <li>Allow camera access when it asks.</li>
+          </ol>
+        </details>
+      </div>
+      <div class="card" data-os="linux">
+        <h3>Linux <span class="you">Your system</span></h3>
+        <p class="need">64-bit, Ubuntu 22.04 or similar</p>
+        <a class="file" href="https://github.com/rehancodes-web/airquill/releases/download/v0.1.0/Airquill-0.1.0-linux-x86_64.tar.gz"><b>Linux package</b><span>Airquill-0.1.0-linux-x86_64.tar.gz, 254 MB</span></a>
+        <details>
+          <summary>How to install</summary>
+          <ol>
+            <li><code>tar -xzf Airquill-0.1.0-linux-x86_64.tar.gz</code></li>
+            <li><code>cd Airquill-0.1.0-linux-x86_64 &amp;&amp; ./install.sh</code></li>
+            <li>If hand tracking doesn't start: <code>sudo apt install libgles2</code></li>
+            <li>For calls: <code>sudo apt install v4l2loopback-dkms</code> then <code>sudo modprobe v4l2loopback devices=1 exclusive_caps=1 card_label=Airquill</code></li>
+          </ol>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="safety">
+    <h2>Safe to download</h2>
+    <div class="safe">
+      <ul class="facts">
+        <li><b>Nothing leaves your computer</b><span>Hand tracking runs on your machine. No account, no sign-in, no uploads, no analytics.</span></li>
+        <li><b>Built by GitHub, not by hand</b><span>Every installer is built by GitHub Actions from the tagged source code, then tested by opening the packaged app before it's published.</span></li>
+        <li><b>Scanned before every build</b><span>Dependencies are checked against known vulnerability databases, the code is scanned for unsafe patterns, and the full history is scanned for leaked keys.</span></li>
+        <li><b>No admin rights</b><span>The Windows installer and the Linux script install for your user only, and both can be removed from your usual uninstall list or with <code>./install.sh --uninstall</code>.</span></li>
+        <li><b>Not code-signed yet</b><span>That's why Windows and macOS show a warning the first time. The checksums let you confirm the file is exactly what was built.</span></li>
+      </ul>
+      <div class="verify">
+        <h3>Check your download</h3>
+        <p>Compare the result with the list below, or with <a href="https://github.com/rehancodes-web/airquill/releases/download/v0.1.0/SHA256SUMS.txt">SHA256SUMS.txt</a>. If it doesn't match, delete the file and download it again.</p>
+        <pre><span class="c"># Windows (PowerShell)</span>
+Get-FileHash .\Airquill-Setup-0.1.0-windows-x64.exe</pre>
+        <pre><span class="c"># macOS</span>
+shasum -a 256 Airquill-0.1.0-macos-arm64.dmg</pre>
+        <pre><span class="c"># Linux</span>
+sha256sum -c SHA256SUMS.txt --ignore-missing</pre>
+        <table class="sums"><tbody><tr><td>Airquill-0.1.0-linux-x86_64.tar.gz</td><td><code>9dcb7d6415836ac0a5990a3ebacab3515aa1f0f15f1eb2ef4b28804b199471de</code></td></tr><tr><td>Airquill-0.1.0-macos-arm64.dmg</td><td><code>be0e832729f502df345acbc998ca5544a7917c043acc218a0003b6fe8ce61509</code></td></tr><tr><td>Airquill-0.1.0-windows-x64-portable.zip</td><td><code>590fb150c4f4afd007cf141e3304d5a759dc360d460aad39c939173d83ddf130</code></td></tr><tr><td>Airquill-Setup-0.1.0-windows-x64.exe</td><td><code>565ea91f7e0e7805c2dbf5eb818aed2370c1af3e737851040401351cedbe6d80</code></td></tr></tbody></table>
+      </div>
+    </div>
+  </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Airquill 0.1.0. Free to use.</span>
+    <span>Hand tracking by Google MediaPipe. Virtual camera by OBS Studio.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var ua = navigator.userAgent, p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+  var os = /Win/i.test(p) || /Windows/.test(ua) ? "windows" : /Mac/i.test(p) || /Mac OS X/.test(ua) ? "mac" : /Linux|X11/i.test(p + ua) && !/Android/.test(ua) ? "linux" : null;
+  if (/iPhone|iPad|Android/.test(ua)) os = null;
+  if (!os) return;
+  var card = document.querySelector('.card[data-os="' + os + '"]');
+  if (!card) return;
+  card.classList.add("here");
+  var first = card.querySelector("a.file");
+  var names = { windows: "Windows", mac: "macOS", linux: "Linux" };
+  var btn = document.getElementById("main-dl");
+  if (first) { btn.href = first.href; document.getElementById("main-label").textContent = "Download for " + names[os]; }
+})();
+</script>
+</body>
+</html>
