@@ -47,13 +47,14 @@ p{margin:0}
 .top nav a:hover{color:var(--graphite)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding:48px 0 96px}
-.hero h1{font-size:clamp(46px,6.6vw,86px);font-weight:800;letter-spacing:-.035em}
-.lede{font-size:20px;color:var(--slate);max-width:30em;margin-top:22px}
+.hero{display:grid;grid-template-columns:1fr 1.18fr;gap:64px;align-items:center;padding:56px 0 112px}
+.hero h1{font-size:clamp(46px,6.2vw,82px);font-weight:800;letter-spacing:-.026em;line-height:.98}
+.lede{font-size:20px;color:var(--slate);max-width:28em;margin-top:26px;text-wrap:pretty}
 .get{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .osbtn{display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--chalk);color:var(--graphite);border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;transition:border-color .15s,background .15s,transform .15s}
 .osbtn:hover{border-color:var(--ink)}
-.osbtn:active{transform:translateY(1px)}
+.osbtn:active{transform:scale(.97)}
+.osbtn{transition:border-color .15s,background .15s,transform .12s}
 .osbtn svg{width:26px;height:26px;flex:none;fill:currentColor}
 .osbtn span{display:flex;flex-direction:column;line-height:1.15}
 .osbtn small{font-size:13px;color:var(--slate);white-space:nowrap}
@@ -65,9 +66,12 @@ p{margin:0}
 .card .osbtn:hover{background:var(--ink-deep)}
 .card .osbtn small{color:rgba(255,255,255,.82)}
 .more{margin-top:12px;font-size:15px;color:var(--slate)}
-.meta{margin-top:18px;font-size:14px;color:var(--slate)}
+.meta{margin-top:16px;font-size:14px;color:var(--slate);font-variant-numeric:tabular-nums}
 
 /* call tile */
+.art{position:relative;padding-top:58px}
+.art .note{position:absolute;top:0;left:-6px;width:270px;height:auto;overflow:visible}
+.tile img{outline:1px solid rgb(0 0 0 / .08);outline-offset:-1px}
 .tile{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#d9d6d0;box-shadow:0 40px 80px -40px rgba(24,32,44,.55)}
 .tile img{display:block;width:100%;height:auto}
 .tile .name{position:absolute;left:14px;bottom:12px;color:#fff;font-size:14px;background:rgba(20,24,32,.55);padding:4px 11px;border-radius:8px;backdrop-filter:blur(6px)}
@@ -123,7 +127,7 @@ pre .c{color:#8A96AA}
 .sums td:first-child{color:var(--graphite)}
 .sums code{background:none;padding:0;color:var(--slate)}
 
-.hero>*,.safe>*,.features>*,.os>*,.steps>*{min-width:0}
+.art>*,.hero>*,.safe>*,.features>*,.os>*,.steps>*{min-width:0}
 .sums{width:100%;table-layout:fixed}
 .sums td:first-child{width:46%;white-space:normal;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--slate);font-size:15px}
@@ -176,7 +180,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 @media (max-width:560px){.get{grid-template-columns:1fr}}
 @media (max-width:900px){
-  .hero{grid-template-columns:1fr;gap:44px;padding-top:24px}
+  .hero{grid-template-columns:1fr;gap:36px;padding-top:24px;padding-bottom:80px}
   .features,.safe{grid-template-columns:1fr}
   .steps,.os{grid-template-columns:1fr}
   .top nav{display:none}
@@ -205,6 +209,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p class="meta">Version 0.1.1. Works offline, no account needed.</p>
     </div>
 
+    <div class="art">
+    <svg class="note" viewBox="0 0 270 60" aria-hidden="true">
+      <text class="hand" x="4" y="26" font-size="27" transform="rotate(-2 4 26)">what everyone on the call sees</text>
+      <path class="ink" d="M40 34c-6 8-6 16 0 22m-8-6l8 6 4-9"/>
+    </svg>
     <figure class="tile">
       <picture>
         <source srcset="hero.webp" type="image/webp">
@@ -213,6 +222,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <span class="live" aria-hidden="true"><i></i>Airquill camera</span>
       <span class="name" aria-hidden="true">You</span>
     </figure>
+    </div>
   </div>
 
   <section class="story" id="story" aria-labelledby="story-h">
